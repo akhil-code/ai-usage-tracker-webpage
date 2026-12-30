@@ -1,0 +1,361 @@
+/* Privacy, support and "not found" pages. */
+
+.page-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 28px clamp(40px, 6vw, 96px);
+  padding: clamp(40px, 5vw, 80px) var(--gutter) clamp(48px, 6vw, 88px);
+}
+
+.page-title {
+  flex: 1 1 380px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-title h1 {
+  margin: 0;
+  font-size: clamp(50px, 7vw, 108px);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.page-title p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.page-intro {
+  flex: 1 1 440px;
+  min-width: 0;
+  max-width: 40em;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-intro p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.page-intro .lead {
+  font-size: clamp(19px, 1.55vw, 22px);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* The dark sheet runs straight into the footer on these pages. */
+.page-sheet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 56px clamp(40px, 6vw, 96px);
+  padding: clamp(56px, 7vw, 104px) var(--gutter);
+  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
+}
+
+.footer-joined {
+  padding-top: 40px;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+}
+
+.page-sheet a {
+  color: var(--orange);
+}
+
+/* Contents list */
+.contents {
+  flex: 1 1 260px;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.contents a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 1px solid var(--line);
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.contents a:hover {
+  color: var(--orange);
+}
+
+/* Policy text */
+.policy {
+  flex: 2.4 1 520px;
+  min-width: 0;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.policy section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--text-soft);
+  scroll-margin-top: 32px;
+}
+
+.policy h2,
+.support h2 {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: clamp(28px, 2.7vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.policy p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.policy strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.policy code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+.policy ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.policy li::marker {
+  color: var(--orange);
+}
+
+/* Permissions: one card each */
+.permissions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 8px 0 0;
+}
+
+.permissions div {
+  padding: 24px 28px 26px;
+  border-radius: 32px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.permissions dt {
+  color: #FFFFFF;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.permissions dd {
+  margin: 6px 0 0;
+}
+
+/* Support */
+.support {
+  flex: 1 1 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.support .questions {
+  --rule: 1px solid var(--line);
+}
+
+.support .questions summary {
+  min-height: 72px;
+  font-size: 20px;
+}
+
+.support .questions p,
+.support-contact p {
+  color: var(--text-soft);
+}
+
+.support-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 20px;
+}
+
+.support-contact h2 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.support-contact p {
+  margin: 0;
+}
+
+/* Feedback form */
+.form-card {
+  flex: 1 1 440px;
+  min-width: 0;
+  padding: clamp(32px, 3vw, 44px) clamp(24px, 3vw, 44px);
+  border-radius: 44px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-card h2 {
+  margin: 0;
+  font-size: clamp(28px, 2.7vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field label span {
+  color: #C9C2BB;
+  font-weight: 400;
+}
+
+.field select,
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 18px;
+  border: 1px solid #8A827B;
+  border-radius: 20px;
+  background: #000000;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.field select {
+  padding-right: 48px;
+  appearance: none;
+  background: #000000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center / 20px;
+}
+
+.field textarea {
+  min-height: 170px;
+  padding: 14px 18px;
+  resize: vertical;
+}
+
+.field textarea::placeholder {
+  color: #A8A19A;
+  opacity: 1;
+}
+
+.field [aria-invalid="true"] {
+  border-color: #FFB4A3;
+}
+
+.field-error {
+  margin: 0;
+  color: #FFB4A3;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.field-error:empty,
+.form-status:empty {
+  display: none;
+}
+
+.form-card .button {
+  align-self: flex-start;
+}
+
+.form-card .button:disabled {
+  background: var(--line);
+  color: #FFFFFF;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.form-status {
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.form-status.is-error {
+  background: #000000;
+  box-shadow: inset 0 0 0 1px #FFB4A3;
+  color: #FFB4A3;
+}
+
+.form-note {
+  margin: 0;
+  color: #C9C2BB;
+  font-size: 16px;
+  text-wrap: pretty;
+}
+
+/* Not found */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 26px;
+  padding: clamp(40px, 7vw, 112px) var(--gutter) clamp(64px, 8vw, 120px);
+}
+
+.not-found h1 {
+  max-width: 9em;
+  margin: 0;
+  font-size: clamp(52px, 8vw, 122px);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+}
+
+.not-found p {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+}

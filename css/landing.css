@@ -1,0 +1,487 @@
+/* Landing page sections, top to bottom. */
+
+/* Hero */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 44px clamp(32px, 5vw, 80px);
+  padding: clamp(24px, 3.4vw, 48px) var(--gutter) clamp(56px, 6vw, 88px);
+}
+
+.hero-text {
+  flex: 3 1 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 26px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(52px, 8vw, 122px);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+
+.hero-lede {
+  max-width: 28em;
+  margin: 0;
+  font-size: clamp(18px, 1.55vw, 22px);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.hero-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  font-weight: 500;
+}
+
+/* Frames around the popup demos. The popups themselves are styled by meters.css. */
+.demo {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.demo-frame {
+  width: 380px;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 44px;
+  background: #FFD2A8;
+}
+
+.demo-note {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.hero .demo {
+  flex: 1 1 380px;
+}
+
+.hero .demo-frame {
+  box-shadow: 0 50px 80px -34px rgba(60, 24, 0, 0.75);
+}
+
+/* Heights of the finished popups, so nothing moves when the scripts draw them. */
+#demo-popup {
+  min-height: 434px;
+}
+
+#demo-connect {
+  min-height: 452px;
+}
+
+/* The setup popup's title is an h3 here, to follow the page's heading order. Same look as in meters.css. */
+#demo-connect h3 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+/* The real popup is always 380px wide. These keep its rows whole on the narrowest phones. */
+@media (max-width: 375px) {
+  .demo .mt-row {
+    gap: 8px;
+    padding: 0 14px;
+  }
+}
+
+@media (max-width: 356px) {
+  .demo .mt-row .mt-tile {
+    display: none;
+  }
+}
+
+/* Meters */
+.meters {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 56px);
+  padding: clamp(56px, 7vw, 104px) clamp(14px, 3.4vw, 48px);
+}
+
+.meters-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 60px;
+  padding: 0 clamp(6px, 1.6vw, 24px);
+}
+
+.meters-intro .heading {
+  max-width: 11em;
+}
+
+.meters-intro p {
+  max-width: 27em;
+  margin: 0;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+.meters-grid {
+  display: grid;
+  gap: 32px 18px;
+}
+
+/* Three across or one, so a card is never left alone on a row. */
+@media (min-width: 720px) {
+  .meters-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.meter {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.meter-card {
+  padding: 26px clamp(22px, 2.6vw, 30px) 32px;
+  border-radius: 48px;
+  background: #000000;
+  box-shadow: inset 0 0 0 2px #6B645E;
+}
+
+.meter-card p {
+  margin: 0;
+}
+
+.meter-card .meter-tool {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.meter-tool span {
+  color: #C9C2BB;
+  font-size: 17px;
+  letter-spacing: 0;
+}
+
+.meter-card .meter-limit {
+  margin-top: 3px;
+  color: #C9C2BB;
+  font-size: 16px;
+}
+
+.meter-limit span {
+  color: var(--tone);
+}
+
+.meter-card .meter-left {
+  margin: 16px 0 24px;
+  font-size: clamp(76px, 7.4vw, 104px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+}
+
+.meter-bars {
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+}
+
+.meter-bars i {
+  flex: 0 1 6px;
+  height: 64px;
+  border-radius: 3px;
+  background: rgba(var(--c), 0.22);
+}
+
+.meter-bars .lit {
+  background: rgb(var(--c));
+  box-shadow: 0 0 12px rgba(var(--c), 0.45);
+}
+
+.meter-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0 10px;
+}
+
+.meter-text h3,
+.step h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.meter-text p {
+  max-width: 26em;
+  margin: 0;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+@media (max-width: 719px) {
+  .meter-card {
+    padding-inline: 30px;
+  }
+}
+
+/* Tools table */
+.tools {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 0 var(--gutter) clamp(56px, 7vw, 104px);
+}
+
+.tools,
+.setup {
+  scroll-margin-top: 40px;
+}
+
+.limits {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 18px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.limits th,
+.limits td {
+  padding: 20px 20px 20px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.limits thead th {
+  padding: 0 20px 14px 0;
+  color: var(--text-quiet);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.limits thead th:nth-child(1) {
+  width: 20%;
+}
+
+.limits thead th:nth-child(2) {
+  width: 44%;
+}
+
+.limits tbody th {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.limits tbody td:last-child {
+  padding-right: 0;
+  color: var(--text-soft);
+}
+
+.limits tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.limits-label {
+  display: none;
+}
+
+/* Phones: one tool under another, each with its own label for the last line. */
+@media (max-width: 719px) {
+  .tools {
+    gap: 24px;
+  }
+
+  .limits,
+  .limits tbody,
+  .limits tbody tr,
+  .limits tbody th,
+  .limits tbody td {
+    display: block;
+  }
+
+  .limits thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .limits tbody tr {
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .limits tbody tr:last-child {
+    padding-bottom: 0;
+  }
+
+  .limits tbody th,
+  .limits tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .limits tbody td {
+    margin-top: 6px;
+  }
+
+  .limits tbody td:last-child {
+    margin-top: 14px;
+  }
+
+  .limits-label {
+    display: block;
+    color: var(--text-quiet);
+    font-size: 16px;
+  }
+}
+
+/* Setup */
+.setup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px clamp(32px, 6vw, 96px);
+  padding: 0 clamp(14px, 3.4vw, 48px) clamp(56px, 7vw, 104px);
+}
+
+.setup-text {
+  flex: 2 1 460px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.setup-text .heading {
+  padding: 0 clamp(6px, 1.6vw, 24px);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  gap: 22px;
+  padding: 28px 30px 30px;
+  border-radius: 40px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.step-number {
+  flex: none;
+  color: var(--orange);
+  font-size: 52px;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+.step-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.step h3 {
+  line-height: 1.25;
+}
+
+.step p {
+  max-width: 30em;
+  margin: 0;
+  color: var(--text-soft);
+  text-wrap: pretty;
+}
+
+.setup .demo {
+  flex: 1 1 380px;
+}
+
+.setup .demo-frame {
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.setup .demo-note {
+  color: var(--text-soft);
+}
+
+/* Privacy and questions */
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px clamp(40px, 8vw, 128px);
+  padding: clamp(64px, 8vw, 120px) var(--gutter);
+}
+
+.split-questions {
+  padding-top: 0;
+}
+
+.split .heading {
+  flex: 1 1 380px;
+  min-width: 0;
+}
+
+.split-questions .heading {
+  flex-basis: 260px;
+}
+
+.privacy-text {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.privacy-text p {
+  max-width: 32em;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.split .questions {
+  flex: 2 1 540px;
+  min-width: 0;
+}
+
+/* Footer line above the shared footer content */
+.footer-lead {
+  margin: 0;
+  font-size: clamp(46px, 7vw, 108px);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
